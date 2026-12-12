@@ -21,7 +21,11 @@
 
 extern crate alloc;
 
+mod transition;
+
 use alloc::vec::Vec;
+
+pub use transition::{Pose, Transition};
 
 use jaspe_geom::{Dir, Fixed, PanRect, Point, Rect, Size};
 use jaspe_icons::{IconId, IconSize};

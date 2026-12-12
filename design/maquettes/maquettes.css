@@ -1,0 +1,41 @@
+/* Maquettes rapides du bureau (lanceur, sélecteur Alt-Tab, bouton-logo).
+   Écrites à la main, avant le code. Les couleurs et les polices viennent de
+   ../mockups/jaspe.css (variables tirées de tokens.toml).
+   Deux familles de scènes, toujours légendées :
+   - « livré, rendu sur processeur » : aplats opaques, pans à 45°, aucune
+     transparence, aucun flou, aucune animation ;
+   - « avec carte graphique, version future » : les effets déclarés par les
+     widgets (flou d'arrière-plan, profondeur, fondu), jamais exécutés par
+     le rendu sur processeur. Seules ces scènes emploient filter, opacity,
+     transform et animation. */
+
+body { background: var(--strate); padding: 24px; }
+h1 { font-size: 20px; line-height: 28px; font-weight: 600; margin-bottom: 4px; }
+h2 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 32px 0 4px; }
+p.note { max-width: 960px; color: var(--texte-doux); margin-bottom: 12px; }
+.badge { display: inline-block; padding: 0 8px; font-size: 12px; line-height: 20px; font-weight: 600; }
+.badge.livre { background: var(--encre); color: var(--surface); }
+.badge.futur { background: var(--texte-doux); color: var(--surface); }
+.planche { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+figure { margin: 0; }
+figcaption { font-size: 12px; line-height: 16px; color: var(--texte-doux); margin-top: 6px; max-width: 640px; }
+
+/* Un écran de 1280 × 720, réduit de moitié dans les planches. */
+.m-ecran { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bureau); color: var(--texte); display: flex; }
+.demi { width: 640px; height: 360px; overflow: hidden; }
+.demi > .m-ecran { zoom: 0.5; }
+
+/* Le rail du panneau (charte 6.2) et son bouton-logo. */
+.rail { width: 56px; flex: none; background: var(--systeme); border-inline-end: 1px solid var(--bordure); display: flex; flex-direction: column; align-items: center; padding-top: 8px; gap: 8px; }
+.logo-b { width: 40px; height: 40px; background: var(--champ); display: grid; place-items: center; position: relative;
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 0 calc(100% - 2px), 0 2px); }
+.logo-b img { width: 32px; height: 32px; display: block; }
+.logo-b.survol { outline: 2px solid var(--bordure-forte); outline-offset: -2px; }
+.logo-b.ouvert { outline: 2px solid var(--encre); outline-offset: -2px; }
+.logo-b.focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+.marque { width: 32px; height: 32px; background: var(--survol); }
+
+/* Fenêtres factices du bureau, derrière. */
+.m-fen { position: absolute; background: var(--surface); border: 1px solid var(--bordure); box-shadow: 0 4px 0 var(--strate); }
+.m-fen i { display: block; height: 36px; background: var(--systeme); border-bottom: 1px solid var(--bordure); }
+.m-fen b { display: block; margin: 12px; height: 8px; background: var(--survol); }

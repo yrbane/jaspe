@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre" data-schema="galet">
+<head>
+<meta charset="utf-8">
+<title>Maquette — sélecteur Alt-Tab</title>
+<link rel="stylesheet" href="../mockups/jaspe.css">
+<link rel="stylesheet" href="maquettes.css">
+<style>
+/* ---- Sélecteur, version livrée : opaque, immédiate ---- */
+.voile { position: absolute; inset: 0; display: grid; place-items: center; }
+.bandeau { background: var(--eleve); border: 1px solid var(--bordure-forte); box-shadow: 0 2px 0 var(--strate); padding: 16px 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% + 2px), 0 calc(100% + 2px), 0 4px); }
+.m-rangee { display: flex; align-items: flex-start; }
+.m-case { width: 176px; height: 160px; padding: 8px; display: flex; flex-direction: column; align-items: center; position: relative;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px); }
+.apercu { width: 160px; height: 100px; background: var(--champ); position: relative; display: grid; place-items: center; overflow: hidden; }
+.apercu .image { position: absolute; inset: 0; background: var(--surface); }
+.apercu .image i { display: block; height: 10px; background: var(--systeme); }
+.apercu .image b { display: block; margin: 6px 8px; height: 4px; background: var(--survol); }
+.apercu .image.terminal { background: var(--strate); }
+.apercu .image.terminal b { background: var(--bordure-forte); width: 60%; }
+.apercu > img { width: 64px; height: 64px; display: block; }
+.pastille { position: absolute; inset-inline-start: 0; bottom: 0; width: 40px; height: 40px; background: var(--champ); display: grid; place-items: center; }
+.pastille img { width: 32px; height: 32px; display: block; }
+.m-case .nom { margin-top: 8px; max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.m-case.choisie { background: var(--selection); }
+.m-case.choisie .nom { font-weight: 600; }
+.m-case.choisie::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--focus); pointer-events: none; }
+.titre-f { font-size: 16px; line-height: 24px; font-weight: 600; max-width: 640px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.reste { align-self: center; padding: 0 8px; color: var(--texte-doux); font-size: 12px; line-height: 16px; }
+
+/* ---- Version future, sur carte graphique seulement ---- */
+.futur .fenetres { position: absolute; inset: 0; }
+.futur .bandeau { background: color-mix(in srgb, var(--eleve) 90%, transparent); backdrop-filter: blur(16px); box-shadow: 0 4px 8px rgb(0 0 0 / 0.45); animation: poser 120ms cubic-bezier(0, 0, 0.58, 1) both; }
+.futur .m-case.choisie { animation: glisser 120ms cubic-bezier(0, 0, 0.58, 1) both; }
+@keyframes poser { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes glisser { from { transform: translateX(-176px); } to { transform: none; } }
+</style>
+</head>
+<body>
+<h1>Sélecteur d'applications (Alt-Tab)</h1>
+<p class="note">Demande de l'utilisateur : « Il faut un alt-tab magnifique pour switcher d'une appli à l'autre ! ». Bandeau centré sur <code>eleve</code>, strate de 2 px, cases de 176 × 160 : aperçu de 160 × 100 (image fixe fournie par le compositeur) avec l'icône de 32 px en pastille, ou l'icône de 64 px seule sur un puits <code>champ</code> s'il n'y a pas d'aperçu ; nom de l'application dessous, titre de la fenêtre choisie sous la rangée. Ordre : usage le plus récent d'abord ; à l'ouverture, le curseur est sur la deuxième (celle d'avant).</p>
+
+<h2><span class="badge livre">Livré — rendu sur processeur</span> Opaque, sans animation, immédiat</h2>
+<p class="note">Alt maintenue : Tab avance, Maj+Tab recule (les flèches aussi), le relâchement d'Alt valide, Échap annule. La case choisie est sur <code>selection</code>, nom en 600, anneau <code>focus</code> de 2 px (toujours visible : le sélecteur ne se conduit qu'au clavier). Le curseur saute d'une case à l'autre, sans glissement. Au-delà de la largeur de l'écran, la rangée suit le curseur et dit combien de fenêtres restent de chaque côté.</p>
+<div class="planche" id="livre"></div>
+
+<h2><span class="badge futur">Avec carte graphique — version future</span> Verre givré, ombre douce, curseur qui glisse</h2>
+<p class="note">Rien de ceci n'est exécuté aujourd'hui : le widget <em>déclare</em> que le bandeau apparaît en 120 ms (fondu, échelle 0,98 → 1), que le curseur glisse d'une case à l'autre en 120 ms, que son fond est un verre givré et qu'il porte une ombre douce ; le rendu sur processeur l'ignore. « Réduire les animations » : tout d'un coup. « Réduire la transparence » : bandeau opaque, celui d'aujourd'hui.</p>
+<div class="planche" id="futur"></div>
+
+<script>
+const FENETRES = [
+  ["ardoise", "Fichiers", "Fichiers — Documents", "f"], ["galet", "Terminal", "Terminal — dev@silex : ~/src/jaspe", "terminal"],
+  ["geode", "Applications", "Applications — Mises à jour", "f"], ["cornaline", "Réglages", "Réglages — Accessibilité", null],
+  ["pyrite", "Éditeur de texte au nom très long", "Éditeur — charte.md", "f"],
+];
+function boite(f, choisie) {
+  const dedans = f[3]
+    ? `<span class="image ${f[3]}"><i></i><b></b><b></b><b></b></span><span class="pastille"><img src="../logo/${f[0]}.svg" alt=""></span>`
+    : `<img src="../logo/${f[0]}.svg" alt="">`;
+  return `<div class="m-case ${choisie ? "choisie" : ""}"><span class="apercu">${dedans}</span><span class="nom">${f[1]}</span></div>`;
+}
+function bandeau(liste, k, reste) {
+  return `<div class="voile"><div class="bandeau"><div class="m-rangee">${liste.map((f, i) => boite(f, i === k)).join("")}${reste ? `<span class="reste">${reste}</span>` : ""}</div><div class="titre-f">${liste[k][2]}</div></div></div>`;
+}
+const fenetres = `<div class="fenetres"><div class="m-fen" style="left:80px;top:60px;width:560px;height:400px"><i></i><b></b><b></b><b></b></div><div class="m-fen" style="left:520px;top:180px;width:640px;height:440px"><i></i><b></b><b></b></div></div>`;
+function ecran(theme, corps, extra) { return `<div class="m-ecran ${extra || ""}" data-theme="${theme}" style="display:block">${fenetres}${corps}</div>`; }
+function figure(html, legende) { return `<figure><div class="demi">${html}</div><figcaption>${legende}</figcaption></figure>`; }
+document.getElementById("livre").innerHTML =
+  figure(ecran("sombre", bandeau(FENETRES, 1)), "Sombre. À l'ouverture : le curseur est sur la fenêtre d'avant (Terminal). Réglages n'a pas d'aperçu : son icône de 64 px.") +
+  figure(ecran("clair", bandeau(FENETRES, 1)), "Clair, même état.") +
+  figure(ecran("sombre", bandeau(FENETRES.slice(0, 4), 3, "3 autres")), "Rangée plus longue que l'écran : elle suit le curseur, « 3 autres » dit ce qui reste.");
+function poser() {
+  document.getElementById("futur").innerHTML =
+    figure(ecran("sombre", bandeau(FENETRES, 1), "futur"), "Sombre : le bureau flouté sous le bandeau, ombre douce, le curseur glisse depuis la case précédente.") +
+    figure(ecran("clair", bandeau(FENETRES, 1), "futur"), "Clair, mêmes effets.") +
+    `<button onclick="poser()" style="align-self:flex-start;padding:4px 12px;border:1px solid var(--bordure-forte);background:var(--surface)">Rejouer</button>`;
+}
+poser();
+</script>
+</body>
+</html>

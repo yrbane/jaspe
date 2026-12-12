@@ -1134,11 +1134,13 @@ impl<'f, 'a> Ui<'f, 'a> {
         self.redo_all();
     }
 
-    /// Dessin des icônes par `draw`, quand aucun atlas n'est posé
-    /// ([`Ui::set_atlas`] l'emporte) : un jeu fermé d'icônes pré-rendues à
-    /// la construction (profil de démarrage) se dessine ainsi sans
-    /// rastériseur ni cache. Toutes les listes sont refaites et toute la
-    /// fenêtre est abîmée.
+    /// Dessin d'icônes pré-rendues par `draw` : un jeu fermé d'icônes
+    /// rendues à la construction (profil de démarrage) ou à l'installation
+    /// (logos d'applications du lanceur) se dessine ainsi sans rastériseur
+    /// ni cache. Avec un atlas ([`Ui::set_atlas`]), les deux sont appelés :
+    /// chacun ne dessine que ses icônes (l'appelant garde ses identifiants
+    /// hors de l'atlas). Toutes les listes sont refaites et toute la fenêtre
+    /// est abîmée.
     pub fn set_icon_draw(&mut self, draw: IconDraw) {
         self.icon_draw = Some(draw);
         self.redo_all();
@@ -2782,11 +2784,13 @@ impl Painter for ListPainter<'_, '_, '_, '_> {
     ) {
         if let Some(atlas) = self.atlas
             && let Some(f) = self.icon_fn
+            && let Some((_, icons)) = self.caches.as_mut()
         {
-            if let Some((_, icons)) = self.caches.as_mut() {
-                f(atlas, icons, canvas, icon, size, origin, line, palette);
-            }
-        } else if let Some(f) = self.icon_draw
+            f(atlas, icons, canvas, icon, size, origin, line, palette);
+        }
+        // Les icônes pré-rendues de l'appelant (logos d'applications) à
+        // côté de l'atlas : chacun ne dessine que les siennes.
+        if let Some(f) = self.icon_draw
             && self.caches.is_some()
         {
             f(canvas, icon, size, origin, line, palette);

@@ -55,6 +55,8 @@ pub enum Role {
     TextField,
     /// Liste.
     List,
+    /// Grille d'éléments à choisir (lanceur d'applications).
+    Grid,
     /// Barre de défilement.
     ScrollBar,
     /// Barre d'outils (groupe à focus itinérant).
@@ -79,6 +81,7 @@ impl Role {
             Self::Switch => "switch",
             Self::TextField => "textfield",
             Self::List => "list",
+            Self::Grid => "grid",
             Self::ScrollBar => "scrollbar",
             Self::ToolBar => "toolbar",
             Self::Separator => "separator",

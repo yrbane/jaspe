@@ -28,6 +28,7 @@ jaspe-atlas = { path = "../jaspe-atlas" }
 jaspe-text = { path = "../jaspe-text" }
 jaspe-iconpark = { path = "../jaspe-iconpark" }
 jaspe-raster = { path = "../jaspe-raster" }
+jaspe-svg-subset = { path = "../jaspe-svg-subset" }
 jaspe-testkit = { path = "../jaspe-testkit" }
 
 [lints]

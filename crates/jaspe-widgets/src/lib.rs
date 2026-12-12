@@ -39,6 +39,7 @@ mod checkbox;
 #[cfg(feature = "engine")]
 mod field;
 mod label;
+mod launcher;
 mod list;
 pub mod look;
 mod menu;
@@ -52,6 +53,10 @@ pub use checkbox::CheckBox;
 #[cfg(feature = "engine")]
 pub use field::{MAX_FIELD_BYTES, TextField};
 pub use label::Label;
+pub use launcher::{
+    AppList, ICON, Launcher, LauncherTexts, MAX_APPS, MAX_COLUMNS, MAX_LABEL_BYTES, MAX_NAME_BYTES,
+    MAX_PAGE_ROWS, MAX_QUERY_BYTES, MAX_TILES, TILE_HEIGHT, TILE_WIDTH, WELL,
+};
 pub use list::{List, ListModel, MAX_POOL, MAX_ROW_BYTES, MAX_ROWS};
 pub use menu::{ItemKind, Menu, MenuItem, MenuSeparator};
 pub use scroll::ScrollBar;

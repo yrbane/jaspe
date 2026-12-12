@@ -221,6 +221,9 @@ pub enum ActionKind {
     /// Couche flottante fermée ([`crate::Ui::open_layer`]) : l'action
     /// porte l'identifiant de sa racine, déjà retirée.
     Closed,
+    /// Surface plein écran congédiée sans choix (Échap dans le lanceur, clic
+    /// à côté des tuiles) : l'appelant la ferme.
+    Dismissed,
 }
 
 /// Action d'un widget.

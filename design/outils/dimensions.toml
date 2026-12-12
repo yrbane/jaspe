@@ -130,3 +130,10 @@ courbe_x1 = 0              # courbe « sortie » (cubique de Bézier, millièmes
 courbe_y1 = 0
 courbe_x2 = 580
 courbe_y2 = 1000
+# Apparition du lanceur (charte 6.3) : chaque tuile surgit du fond, l'une
+# après l'autre. Déclarée seulement ; jouée par le rendu sur carte graphique.
+lanceur_duree = 160        # ms, pour une tuile
+lanceur_decalage = 3       # ms entre deux tuiles (28 tuiles : 241 ms en tout)
+lanceur_echelle = 920      # millièmes : 0,92 → 1
+lanceur_inclinaison = 8    # degrés, le haut de la tuile part du fond
+lanceur_recul = 48         # px de profondeur au départ

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre" data-schema="galet">
+<head>
+<meta charset="utf-8">
+<title>Maquette — lanceur d'applications</title>
+<link rel="stylesheet" href="../mockups/jaspe.css">
+<link rel="stylesheet" href="maquettes.css">
+<style>
+/* ---- Lanceur, version livrée : opaque, immédiate ---- */
+.lanceur { flex: 1; min-width: 0; background: var(--systeme); display: flex; flex-direction: column; align-items: center; position: relative; }
+.recherche { margin-top: 32px; width: 480px; height: 40px; background: var(--champ); border: 1px solid var(--bordure-forte); display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 0 calc(100% - 2px), 0 2px); }
+.recherche .loupe { width: 16px; height: 16px; border: 2px solid var(--texte-doux); border-radius: 50%; flex: none; }
+.recherche .invite { color: var(--texte-doux); }
+.recherche .curseur { flex: none; width: 2px; height: 20px; background: var(--encre); margin-inline-start: -6px; }
+.grille { margin-top: 24px; display: grid; grid-template-columns: repeat(7, 152px); grid-auto-rows: 160px; }
+.tuile { width: 152px; height: 160px; display: flex; flex-direction: column; align-items: center; padding-top: 8px; position: relative;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px); }
+.puits { width: 96px; height: 96px; background: var(--champ); display: grid; place-items: center;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px); }
+.puits img { width: 64px; height: 64px; display: block; }
+.puits .initiale { font-size: 28px; line-height: 36px; font-weight: 600; color: var(--texte-doux); }
+.tuile .nom { margin-top: 8px; max-width: 136px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tuile .role { font-size: 12px; line-height: 16px; color: var(--texte-doux); max-width: 136px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tuile.survol { background: var(--survol); }
+.tuile.choisie { background: var(--selection); }
+.tuile.choisie .nom { font-weight: 600; }
+.tuile.focus::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--focus); pointer-events: none; }
+.pages { position: absolute; bottom: 20px; display: flex; align-items: center; gap: 8px; color: var(--texte-doux); font-size: 12px; line-height: 16px; }
+.pages i { width: 8px; height: 8px; background: var(--bordure-forte); }
+.pages i.ici { background: var(--encre); }
+.vide { margin: auto; text-align: center; max-width: 420px; }
+.vide .titre { margin-bottom: 4px; }
+.vide .doux { color: var(--texte-doux); }
+
+/* ---- Version future, sur carte graphique seulement ---- */
+.futur .fond { position: absolute; inset: 0; filter: blur(16px); }
+.futur .lanceur { background: color-mix(in srgb, var(--systeme) 90%, transparent); perspective: 1200px; }
+.futur .tuile { animation: surgir 160ms cubic-bezier(0, 0, 0.58, 1) both; animation-delay: calc(var(--k) * 3ms); transform-origin: 50% 120%; }
+.futur .tuile:hover { transform: rotateX(3deg) translateZ(8px); transition: transform 80ms cubic-bezier(0, 0, 0.58, 1); background: var(--survol); }
+@keyframes surgir {
+  from { opacity: 0; transform: translateZ(-160px) rotateX(-14deg) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+.futur.reduit .tuile { animation: none; }
+.futur.opaque .lanceur { background: var(--systeme); }
+.futur.opaque .fond { display: none; }
+button.rejouer { margin-top: 8px; padding: 4px 12px; border: 1px solid var(--bordure-forte); background: var(--surface); }
+</style>
+</head>
+<body>
+<h1>Lanceur d'applications</h1>
+<p class="note">Demande de l'utilisateur : « un menu des applications comme dans macosx ou gnome avec des gros icones svg avec un joli effet 3D quand il apparait », ouvert par la touche Silex ou par le logo de Jaspe dans la barre ; puis : « tous les efx/transparence/flou ne sont là que lorsque l'on gère la cg ». Grille plein écran, icônes de 64 px sur un puits <code>champ</code> de 96 px, nom en <code>corps</code>, rôle des pierres en <code>legende</code> <code>texte_doux</code>. Tuile de 152 × 160, sept colonnes et quatre rangées au plus par page.</p>
+
+<h2><span class="badge livre">Livré — rendu sur processeur</span> Opaque, sans animation, immédiat</h2>
+<p class="note">Fond <code>systeme</code> en aplat. La tuile du curseur est sur <code>selection</code>, nom en 600, anneau <code>focus</code> de 2 px quand le focus vient du clavier ; la tuile survolée est sur <code>survol</code>. Le lanceur s'affiche d'un coup et disparaît d'un coup.</p>
+<div class="planche" id="livre"></div>
+
+<h2><span class="badge livre">Livré — rendu sur processeur</span> Recherche, aucun résultat, aucune application</h2>
+<p class="note">La première lettre tapée filtre (sans tenir compte des majuscules ni des accents, sur le nom et le rôle). Échap efface la recherche, puis ferme. Entrée lance la tuile du curseur.</p>
+<div class="planche" id="etats"></div>
+
+<h2><span class="badge futur">Avec carte graphique — version future</span> Apparition en profondeur, fond flouté</h2>
+<p class="note">Rien de ceci n'est exécuté aujourd'hui : le widget <em>déclare</em> la transition (durée 160 ms par tuile, 3 ms de décalage d'une tuile à la suivante (241 ms en tout pour une page pleine), courbe « sortie », départ à 0,92 d'échelle, 14° d'inclinaison, 160 px de recul, fond en verre givré calculé par le compositeur) et le rendu sur processeur l'ignore. « Réduire les animations » : apparition d'un coup. « Réduire la transparence » : fond opaque, celui d'aujourd'hui. Au survol, inclinaison de 3° au plus, pendant le geste seulement.</p>
+<div class="planche" id="futur"></div>
+
+<h2><span class="badge livre">Livré — rendu sur processeur</span> Le bouton-logo de la barre</h2>
+<p class="note">Le logo de Jaspe (<code>design/logo/jaspe.svg</code>, jamais redessiné) à 32 px sur un puits <code>champ</code> de 40 px, en tête du panneau. Les états se marquent autour du puits, jamais sur le logo : contour <code>bordure_forte</code> au survol, anneau <code>focus</code> au clavier, contour <code>encre</code> quand le lanceur est ouvert. Un clic, Espace ou Entrée ouvre le lanceur ; la touche Silex (Super appuyée seule) aussi.</p>
+<div class="planche" id="logo"></div>
+
+<script>
+const PIERRES = [
+  ["silex", "Silex", "Système"], ["basalte", "Basalte", "Kernel"], ["galet", "Galet", "Amorceur"],
+  ["jaspe", "Jaspe", "Interface"], ["pyrite", "Pyrite", "Compilateur"], ["geode", "Géode", "Applications"],
+  ["ardoise", "Ardoise", "Fichiers"], ["obsidienne", "Obsidienne", "Coffre"], ["onyx", "Onyx", "Cryptographie"],
+  ["quartz", "Quartz", "Pilotes"], ["cornaline", "Cornaline", "Comptes"],
+  [null, "Terminal", ""], [null, "Réglages", ""], [null, "Éditeur de texte", ""], [null, "Calculatrice", ""],
+  [null, "Visionneuse d'images au nom vraiment très long", ""], [null, "Horloge", ""], [null, "Journal du système", ""],
+];
+function tuile(a, k, cls) {
+  const img = a[0] ? `<img src="../logo/${a[0]}.svg" alt="">` : `<span class="initiale">${a[1][0]}</span>`;
+  const role = a[2] ? `<span class="role">${a[2]}</span>` : "";
+  return `<div class="tuile ${cls || ""}" style="--k:${k}" title="${a[1]}${a[2] ? ", " + a[2] : ""}"><span class="puits">${img}</span><span class="nom">${a[1]}</span>${role}</div>`;
+}
+function rail(etat) {
+  return `<div class="rail"><span class="logo-b ${etat}"><img src="../logo/jaspe.svg" alt="Applications"></span><span class="marque"></span><span class="marque"></span><span class="marque"></span></div>`;
+}
+function champ(texte) {
+  const dedans = texte ? `<span>${texte}</span><span class="curseur"></span>` : `<span class="invite">Rechercher une application</span>`;
+  return `<div class="recherche"><span class="loupe"></span>${dedans}</div>`;
+}
+function ecran(theme, corps, extra) {
+  return `<div class="m-ecran ${extra || ""}" data-theme="${theme}">${corps}</div>`;
+}
+function grille(liste, choisie, survol) {
+  return `<div class="grille">` + liste.map((a, k) => tuile(a, k, k === choisie ? "choisie focus" : k === survol ? "survol" : "")).join("") + `</div>`;
+}
+function figure(html, legende) { return `<figure><div class="demi">${html}</div><figcaption>${legende}</figcaption></figure>`; }
+const plein = (theme) => ecran(theme, rail("ouvert") + `<div class="lanceur">${champ("")}${grille(PIERRES, 3, 9)}<div class="pages"><i class="ici"></i><i></i><span>Page 1 sur 2</span></div></div>`);
+document.getElementById("livre").innerHTML =
+  figure(plein("sombre"), "Sombre. Curseur sur Jaspe (sélection et anneau de focus), survol sur Quartz. Une application sans icône montre son initiale.") +
+  figure(plein("clair"), "Clair. Mêmes états ; le nom trop long est élidé, le nom entier est dans l'infobulle et le nom accessible.");
+const filtre = PIERRES.filter(a => (a[1] + a[2]).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes("ge"));
+document.getElementById("etats").innerHTML =
+  figure(ecran("sombre", rail("ouvert") + `<div class="lanceur">${champ("ge")}${grille(filtre, 0, -1)}</div>`), "« ge » : Géode (nom) et Visionneuse d'images (nom). Le curseur va au premier résultat.") +
+  figure(ecran("clair", rail("ouvert") + `<div class="lanceur">${champ("zzz")}<div class="vide"><div class="titre">Aucun résultat pour « zzz »</div><div class="doux">Vérifiez l'orthographe, ou effacez la recherche avec Échap.</div></div></div>`), "Aucun résultat : le texte cherché est rappelé, et la sortie est dite.") +
+  figure(ecran("sombre", rail("ouvert") + `<div class="lanceur">${champ("")}<div class="vide"><div class="titre">Aucune application</div><div class="doux">Les applications que vous installerez apparaîtront ici.</div></div></div>`), "Aucune application installée.");
+const etats = [["", "repos"], ["survol", "survol"], ["focus", "focus au clavier"], ["ouvert", "lanceur ouvert"]];
+document.getElementById("logo").innerHTML = ["sombre", "clair"].map(t =>
+  `<figure><div data-theme="${t}" style="display:flex;background:var(--systeme);padding:8px;gap:16px">` +
+  etats.map(e => `<span class="logo-b ${e[0]}" title="${e[1]}"><img src="../logo/jaspe.svg" alt=""></span>`).join("") +
+  `</div><figcaption>${t === "sombre" ? "Sombre" : "Clair"} : ${etats.map(e => e[1]).join(", ")}.</figcaption></figure>`).join("");
+const fond = `<div class="fond"><div class="m-fen" style="left:120px;top:80px;width:520px;height:380px"><i></i><b></b><b></b><b></b></div><div class="m-fen" style="left:560px;top:200px;width:600px;height:420px"><i></i><b></b><b></b></div></div>`;
+const futur = (theme, extra) => ecran(theme, fond + rail("ouvert") + `<div class="lanceur">${champ("")}${grille(PIERRES, 3, -1)}<div class="pages"><i class="ici"></i><i></i><span>Page 1 sur 2</span></div></div>`, "futur " + (extra || ""));
+function poser() {
+  document.getElementById("futur").innerHTML =
+    figure(futur("sombre"), "Sombre : les fenêtres du bureau, floutées par le compositeur, sous une teinte <code>systeme</code> à 0,90 ; les tuiles surgissent du fond, l'une après l'autre.") +
+    figure(futur("clair"), "Clair, mêmes effets.") +
+    figure(futur("sombre", "reduit opaque"), "« Réduire les animations » et « Réduire la transparence » : exactement le rendu livré.") +
+    `<button class="rejouer" onclick="poser()">Rejouer l'apparition</button>`;
+}
+poser();
+</script>
+</body>
+</html>

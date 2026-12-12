@@ -120,6 +120,35 @@ pub struct Effects {
     pub open_scale: u32,
     /// Courbe « sortie » : cubique de Bézier (millièmes).
     pub curve: [u32; 4],
+    /// Apparition du lanceur.
+    pub launcher: Appear,
+}
+
+/// Apparition déclarée des éléments d'une surface plein écran (tuiles du
+/// lanceur) : chacun surgit du fond, l'un après l'autre.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Appear {
+    /// Durée pour un élément (ms ; 0 : immédiat).
+    pub duration: u32,
+    /// Décalage entre deux éléments (ms).
+    pub stagger: u32,
+    /// Échelle de départ (millièmes ; 1 000 : aucune).
+    pub scale: u32,
+    /// Inclinaison de départ (degrés).
+    pub tilt: u32,
+    /// Recul de départ (px).
+    pub depth: u32,
+}
+
+impl Appear {
+    /// Immédiat : rien à jouer.
+    pub const NONE: Self = Self {
+        duration: 0,
+        stagger: 0,
+        scale: 1000,
+        tilt: 0,
+        depth: 0,
+    };
 }
 
 fn opacity(v: u32) -> u8 {
@@ -157,6 +186,13 @@ impl Effects {
                 effects::COURBE_X2,
                 effects::COURBE_Y2,
             ],
+            launcher: Appear {
+                duration: effects::LANCEUR_DUREE,
+                stagger: effects::LANCEUR_DECALAGE,
+                scale: effects::LANCEUR_ECHELLE,
+                tilt: effects::LANCEUR_INCLINAISON,
+                depth: effects::LANCEUR_RECUL,
+            },
         };
         if prefs.reduce_transparency {
             e.blur_menu = 0;
@@ -169,6 +205,7 @@ impl Effects {
             e.press_depth = 0;
             e.durations = (0, 0);
             e.open_scale = 1000;
+            e.launcher = Appear::NONE;
         }
         e
     }

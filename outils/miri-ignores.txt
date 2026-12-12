@@ -100,3 +100,21 @@ jaspe-testkit --test=lecture_bornee only_an_ordinary_utf8_file_is_read
 jaspe-testkit --test=lecture_bornee a_directory_beyond_its_bound_is_refused
 # Ignoré sous Miri seulement — lit et écrit des fichiers : Miri isole le système de fichiers ; sur l'hôte
 jaspe-testkit --test=lecture_bornee a_file_longer_than_it_says_is_refused_while_it_is_read
+# Ignoré sous Miri seulement — planches : cinq écrans entiers par thème, trop lent sous Miri ; sous Miri, the_grid_follows_the_mockup_measures et effects_are_declared_and_never_change_a_pixel
+jaspe-widgets --test=launcher launcher_sheets_match_their_digest
+# Ignoré sous Miri seulement — 110 s sous Miri (chaque recherche remet en forme la page) ; sur l'hôte ; sous Miri, escape_clears_the_search_then_dismisses
+jaspe-widgets --test=launcher typing_filters_from_the_first_letter_without_case_or_accents
+# Ignoré sous Miri seulement — 121 s sous Miri ; sur l'hôte ; sous Miri, escape_clears_the_search_then_dismisses
+jaspe-widgets --test=launcher the_query_is_bounded
+# Ignoré sous Miri seulement — 98 s sous Miri, trop près du plafond ; sur l'hôte ; sous Miri, a_click_on_the_background_dismisses_but_not_in_the_search_field
+jaspe-widgets --test=launcher enter_and_click_launch_the_chosen_application
+# Ignoré sous Miri seulement — 151 s sous Miri (cent applications, quatre pages mises en forme) ; sur l'hôte ; sous Miri, arrows_tab_home_end_move_the_cursor
+jaspe-widgets --test=launcher pages_turn_with_keys_wheel_and_marks
+# Ignoré sous Miri seulement — 112 s sous Miri ; sur l'hôte ; sous Miri, the_accessible_name_is_the_chosen_tile_with_its_role
+jaspe-widgets --test=launcher empty_and_no_result_states_say_what_to_do
+# Ignoré sous Miri seulement — 94 s sous Miri, trop près du plafond ; sur l'hôte ; sous Miri, applications_beyond_the_cap_are_not_taken
+jaspe-widgets --test=launcher the_display_list_never_overflows
+# Ignoré sous Miri seulement — 580 s sous Miri (noms de 1 Mio, écrans entiers) ; sur l'hôte ; sous Miri, applications_beyond_the_cap_are_not_taken
+jaspe-widgets --test=launcher a_hostile_megabyte_name_costs_a_fixed_budget
+# Ignoré sous Miri seulement — 530 s sous Miri même réduit à six pas ; sur l'hôte, 400 pas ; sous Miri, effects_are_declared_and_never_change_a_pixel
+jaspe-widgets --test=launcher partial_renders_equal_full_renders
